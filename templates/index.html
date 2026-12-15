@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | Website Security Scanner</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+    <div class="logo">
+        <span class="shield">🛡</span> PhishGuard
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('awareness') }}">Awareness Guide</a>
+        <span class="nav-label">CYBER SECURITY</span>
+    </div>
+</nav>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="tag">ONLINE SAFETY SYSTEM</span>
+
+            <h1>Detect Suspicious Websites</h1>
+
+            <p>
+                Protect yourself from phishing attacks.
+                Analyze website URLs and identify suspicious
+                characteristics before visiting unknown websites.
+            </p>
+        </section>
+
+        <!-- URL Scanner -->
+        <section class="scanner">
+
+            <div class="scanner-icon">🔍</div>
+
+            <h2>Website URL Scanner</h2>
+
+            <p>Enter a website address to check for suspicious indicators.</p>
+
+            <form method="POST" action="/">
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="Enter website URL (example.com)"
+                    required
+                    autocomplete="off"
+                >
+
+                <button type="submit">
+                    Scan Website →
+                </button>
+            </form>
+            {% if error %}
+<div class="error-message">
+    ⚠️ {{ error }}
+</div>
+{% endif %}
+
+            <div class="privacy">
+                🔒 URL analysis is performed by your local application.
+            </div>
+
+        </section>
+
+        <!-- Scan Results -->
+        {% if result %}
+
+        <section class="result">
+
+            <h2>Scan Results</h2>
+
+            <div class="risk risk-{{ result.risk|lower }}">
+
+                <span class="risk-label">DETECTED RISK LEVEL</span>
+
+                <h3>{{ result.risk }} Risk</h3>
+
+                <div class="score">
+                    Risk Score: {{ result.score }}/100
+                </div>
+
+                <div class="progress">
+                    <div
+                        class="progress-fill"
+                        style="width: {{ result.score }}%;">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="scanned-url">
+                <strong>Scanned Website:</strong>
+                <p>{{ result.url }}</p>
+            </div>
+
+            <h3 class="findings-title">Security Findings</h3>
+
+            {% if result.reasons %}
+
+                <ul class="findings">
+                    {% for reason in result.reasons %}
+                        <li>{{ reason }}</li>
+                    {% endfor %}
+                </ul>
+
+            {% else %}
+
+                <div class="safe-message">
+                    No suspicious patterns were detected by the
+                    current checks.
+                </div>
+
+            {% endif %}
+
+            <p class="disclaimer">
+                This result is based on basic URL analysis.
+                It does not guarantee that a website is safe or malicious.
+            </p>
+
+        </section>
+
+        {% endif %}
+
+        <!-- Features Section -->
+        <section class="features-section">
+
+            <h2>Why Use PhishGuard?</h2>
+
+            <p class="section-description">
+                Simple tools to help you stay safer online.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <h3>URL Analysis</h3>
+                    <p>
+                        Analyzes website addresses to identify
+                        suspicious patterns.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Risk Assessment</h3>
+                    <p>
+                        Displays a risk score based on detected
+                        security indicators.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">📚</div>
+                    <h3>Cyber Awareness</h3>
+                    <p>
+                        Helps users understand phishing threats
+                        and online safety.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <h3>🛡 PhishGuard</h3>
+
+            <p>Cyber Security Awareness Project</p>
+
+            <p class="footer-note">
+                Educational tool | Always verify unfamiliar websites.
+            </p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

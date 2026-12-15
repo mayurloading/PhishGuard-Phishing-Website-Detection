@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History | PhishGuard</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🛡 PhishGuard</div>
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">Scanner</a>
+        <a href="{{ url_for('awareness') }}">Awareness Guide</a>
+    </div>
+</nav>
+
+<main class="container awareness-page">
+
+    <section class="hero">
+        <span class="tag">SCAN MANAGEMENT</span>
+        <h1>Scan History</h1>
+        <p>View your previously scanned website URLs.</p>
+    </section>
+
+    <section class="history-section">
+        <h2>Previous Scans</h2>
+
+        {% if scans %}
+            {% for scan in scans %}
+                <div class="history-item">
+
+                    <div class="history-top">
+                        <span class="history-risk risk-{{ scan[2]|lower }}">
+                            {{ scan[2] }} Risk
+                        </span>
+                        <span class="history-date">
+                            {{ scan[4] }}
+                        </span>
+                    </div>
+
+                    <div class="history-url">
+                        <strong>Website:</strong>
+                        <p>{{ scan[1] }}</p>
+                    </div>
+
+                    <div class="history-score">
+                        Risk Score:
+                        <strong>{{ scan[3] }}/100</strong>
+                    </div>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-history">
+                <h3>No Scan History Available</h3>
+                <p>Scan a URL to see your results here.</p>
+                <a href="{{ url_for('home') }}" class="history-button">
+                    Go to Scanner
+                </a>
+            </div>
+        {% endif %}
+    </section>
+
+    <div class="back-button">
+        <a href="{{ url_for('home') }}">← Back to Scanner</a>
+    </div>
+
+</main>
+
+<footer>
+    <h3>🛡 PhishGuard</h3>
+    <p>Cyber Security Awareness Project</p>
+</footer>
+
+</body>
+</html>

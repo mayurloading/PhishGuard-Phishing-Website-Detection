@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Awareness | PhishGuard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🛡 PhishGuard</div>
+    <a class="nav-link" href="{{ url_for('home') }}">← Back to Scanner</a>
+</nav>
+
+<main class="container awareness-page">
+
+    <section class="hero">
+        <span class="tag">STAY SAFE ONLINE</span>
+        <h1>Cyber Security Awareness</h1>
+        <p>Learn how to identify phishing attacks and protect your personal information.</p>
+    </section>
+
+    <section class="awareness-card">
+        <h2>1. What is Phishing?</h2>
+        <p>
+            Phishing is a cyberattack in which attackers use fake
+            emails, messages or websites to trick users into revealing
+            sensitive information such as passwords, banking details
+            and personal data.
+        </p>
+    </section>
+
+    <section class="awareness-card">
+        <h2>2. Common Warning Signs</h2>
+
+        <ul>
+            <li>Unusual or misspelled website domain names.</li>
+            <li>Messages creating urgency or threatening account closure.</li>
+            <li>Unexpected requests for passwords or banking details.</li>
+            <li>Suspicious links in emails or text messages.</li>
+            <li>Websites imitating trusted brands.</li>
+            <li>Unexpected file attachments.</li>
+        </ul>
+    </section>
+
+    <section class="awareness-card">
+        <h2>3. How to Protect Yourself</h2>
+
+        <ul>
+            <li>Check website addresses carefully before entering information.</li>
+            <li>Never share passwords or OTPs with anyone.</li>
+            <li>Enable multi-factor authentication.</li>
+            <li>Avoid clicking unknown links.</li>
+            <li>Keep your browser and security software updated.</li>
+            <li>Use a password manager and unique passwords.</li>
+        </ul>
+    </section>
+
+    <section class="awareness-card">
+        <h2>4. What to Do If You Suspect Phishing</h2>
+
+        <ul>
+            <li>Do not enter personal or financial information.</li>
+            <li>Close the suspicious page.</li>
+            <li>Report suspicious messages to the relevant platform.</li>
+            <li>If you shared a password, change it immediately from the official website.</li>
+            <li>Contact your bank immediately if financial information was exposed.</li>
+        </ul>
+    </section>
+
+    <section class="awareness-card">
+        <h2>5. Remember</h2>
+        <p>
+            Always verify website addresses before trusting them.
+            Even websites with HTTPS can be malicious.
+            Stay alert and protect your digital identity.
+        </p>
+    </section>
+
+    <div class="back-button">
+        <a href="{{ url_for('home') }}">← Return to PhishGuard Scanner</a>
+    </div>
+
+</main>
+
+<footer>
+    <h3>🛡 PhishGuard</h3>
+    <p>Cyber Security Awareness Project</p>
+</footer>
+
+</body>
+</html>
